@@ -1,35 +1,303 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Expense Tracker</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker | Digital Finance</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
+
 <body>
 
-  <h1>My Expense Tracker</h1>
+    <div class="background-grid"></div>
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
 
-  <!-- Form to add expense -->
-  <form id="expense-form">
-    <input type="text" id="expense-name" placeholder="What did you spend on?" required>
-    <input type="number" id="expense-amount" placeholder="Amount" required>
-    <select id="expense-category">
-      <option value="Food">Food</option>
-      <option value="Travel">Travel</option>
-      <option value="Shopping">Shopping</option>
-      <option value="Other">Other</option>
-    </select>
-    <button type="submit">Add Expense</button>
-  </form>
+    <div class="dashboard">
 
-  <!-- Total display -->
-  <h2>Total: ₹<span id="total-amount">0</span></h2>
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
 
-  <!-- List of expenses -->
-  <ul id="expense-list"></ul>
-  <canvas id="expense-chart" width="400" height="300"></canvas>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <span>Fin<span class="logo-highlight">Track</span></span>
+            </div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="script.js"></script>
+            <div class="sidebar-label">MENU</div>
+
+            <nav class="navigation">
+                <a href="#" class="nav-item active">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#transactions" class="nav-item">
+                    <i class="fa-solid fa-receipt"></i>
+                    <span>Transactions</span>
+                </a>
+
+                <a href="#analytics" class="nav-item">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-card">
+                    <div class="sidebar-card-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h4>Secure Finance</h4>
+                    <p>Track your money smarter.</p>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+
+                <div class="welcome">
+                    <p class="eyebrow">PERSONAL FINANCE DASHBOARD</p>
+                    <h1>My Expense Tracker<span class="title-dot">.</span></h1>
+                    <p class="subtitle">Monitor your spending. Manage your future.</p>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="status-pill">
+                        <span class="status-dot"></span>
+                        SYSTEM ACTIVE
+                    </div>
+
+                    <div class="profile">
+                        <div class="profile-avatar">S</div>
+                        <div class="profile-info">
+                            <span class="profile-name">Shreya</span>
+                            <span class="profile-role">Personal Account</span>
+                        </div>
+                    </div>
+                </div>
+
+            </header>
+
+            <!-- SUMMARY CARDS -->
+            <section class="summary-grid">
+
+                <div class="summary-card total-card">
+                    <div class="card-top">
+                        <div class="card-icon cyan-icon">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                        <span class="card-tag">OVERVIEW</span>
+                    </div>
+
+                    <p class="card-label">Total Expenses</p>
+
+                    <h2>₹<span id="total-amount">0</span></h2>
+
+                    <div class="card-footer">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>Your total recorded spending</span>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-top">
+                        <div class="card-icon purple-icon">
+                            <i class="fa-solid fa-chart-column"></i>
+                        </div>
+                        <span class="card-tag">TRACKING</span>
+                    </div>
+
+                    <p class="card-label">Expense Categories</p>
+
+                    <h2>04</h2>
+
+                    <div class="card-footer">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Food, Travel, Shopping, Other</span>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-top">
+                        <div class="card-icon green-icon">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <span class="card-tag">LIVE</span>
+                    </div>
+
+                    <p class="card-label">Expense Monitoring</p>
+
+                    <h2 class="live-text">ACTIVE</h2>
+
+                    <div class="card-footer">
+                        <span class="status-dot"></span>
+                        <span>Ready to track transactions</span>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- CONTENT GRID -->
+            <section class="content-grid">
+
+                <!-- ADD EXPENSE -->
+                <div class="panel expense-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <p class="eyebrow">TRANSACTION INPUT</p>
+                            <h3>Add New Expense</h3>
+                        </div>
+
+                        <div class="panel-header-icon">
+                            <i class="fa-solid fa-plus"></i>
+                        </div>
+                    </div>
+
+                    <form id="expense-form">
+
+                        <div class="form-group">
+                            <label for="expense-name">EXPENSE NAME</label>
+
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-pen"></i>
+                                <input
+                                    type="text"
+                                    id="expense-name"
+                                    placeholder="What did you spend on?"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="expense-amount">AMOUNT (INR)</label>
+
+                            <div class="input-wrapper amount-wrapper">
+                                <span class="rupee-symbol">₹</span>
+                                <input
+                                    type="number"
+                                    id="expense-amount"
+                                    placeholder="Enter amount"
+                                    min="1"
+                                    step="0.01"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="expense-category">CATEGORY</label>
+
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-list"></i>
+
+                                <select id="expense-category">
+                                    <option value="Food">🍔 Food</option>
+                                    <option value="Travel">🚗 Travel</option>
+                                    <option value="Shopping">🛍️ Shopping</option>
+                                    <option value="Other">📦 Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="add-expense-btn">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Expense
+                            <i class="fa-solid fa-arrow-right btn-arrow"></i>
+                        </button>
+
+                    </form>
+
+                    <div class="form-footer">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>Your financial data is important.</span>
+                    </div>
+
+                </div>
+
+                <!-- ANALYTICS -->
+                <div class="panel analytics-panel" id="analytics">
+
+                    <div class="panel-header">
+                        <div>
+                            <p class="eyebrow">VISUAL BREAKDOWN</p>
+                            <h3>Expense Analytics</h3>
+                        </div>
+
+                        <div class="analytics-icon">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="expense-chart" width="400" height="300"></canvas>
+                    </div>
+
+                    <div class="chart-footer">
+                        <span class="chart-indicator"></span>
+                        <span>Category-wise spending distribution</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- TRANSACTIONS -->
+            <section class="panel transactions-panel" id="transactions">
+
+                <div class="panel-header">
+
+                    <div>
+                        <p class="eyebrow">ACTIVITY LOG</p>
+                        <h3>Recent Transactions</h3>
+                    </div>
+
+                    <div class="transaction-badge">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        History
+                    </div>
+
+                </div>
+
+                <ul id="expense-list"></ul>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                <p>© 2026 FinTrack <span class="footer-dot">●</span> Digital Finance Management</p>
+
+                <div class="footer-status">
+                    <span class="status-dot"></span>
+                    All systems operational
+                </div>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Existing functionality -->
+    <script src="script.js"></script>
+
 </body>
 </html>
